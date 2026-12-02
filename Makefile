@@ -9,7 +9,11 @@ DEF = -D MAXKMERLENGTH=$(MAXKMERLENGTH) -D CATEGORIES=$(CATEGORIES)
 PDFLATEX_VERSION := $(shell pdflatex --version 2> /dev/null)
 
 # Mac OS users: uncomment the following lines
+ifeq ($(shell uname -m),x86_64)
 CFLAGS = -Wall -m64
+else
+CFLAGS = -Wall
+endif
 
 # Sparc/Solaris users: uncomment the following line
 # CFLAGS = -Wall -m64
